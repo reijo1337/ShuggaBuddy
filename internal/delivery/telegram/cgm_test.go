@@ -172,6 +172,7 @@ func TestCGMLLUIntro(t *testing.T) {
 
 // --- CGM: Nightscout connect flow ---
 
+// spec: CGM-005
 func TestCGMNightscoutConnect_Success(t *testing.T) {
 	ctrl := gomock.NewController(t)
 	bot := &spyBot{}
@@ -230,6 +231,7 @@ func TestCGMNightscoutConnect_AuthError(t *testing.T) {
 	assert.Contains(t, bot.lastMessage().Text, "авторизации")
 }
 
+// spec: CGM-006
 func TestCGMNightscoutConnect_InvalidURL(t *testing.T) {
 	bot := &spyBot{}
 	ctrl := gomock.NewController(t)
@@ -248,6 +250,7 @@ func TestCGMNightscoutConnect_InvalidURL(t *testing.T) {
 
 // --- CGM: LLU connect flow ---
 
+// spec: CGM-009
 func TestCGMLLUConnect_Success(t *testing.T) {
 	ctrl := gomock.NewController(t)
 	bot := &spyBot{}
@@ -281,6 +284,7 @@ func TestCGMLLUConnect_Success(t *testing.T) {
 	assert.Contains(t, bot.sent[2].(tgbotapi.MessageConfig).Text, "LibreLinkUp подключён")
 }
 
+// spec: CGM-010
 func TestCGMLLUConnect_InvalidEmail(t *testing.T) {
 	bot := &spyBot{}
 	ctrl := gomock.NewController(t)
@@ -322,6 +326,7 @@ func TestCGMLLUConnect_AuthFail(t *testing.T) {
 	assert.Contains(t, bot.lastMessage().Text, "LibreView")
 }
 
+// spec: CGM-012
 func TestCGMLLUConnect_NoPatients(t *testing.T) {
 	ctrl := gomock.NewController(t)
 	bot := &spyBot{}
@@ -348,6 +353,7 @@ func TestCGMLLUConnect_NoPatients(t *testing.T) {
 
 // --- CGM: disconnect ---
 
+// spec: CGM-004
 func TestCGMDisconnect(t *testing.T) {
 	ctrl := gomock.NewController(t)
 	bot := &spyBot{}
@@ -369,6 +375,7 @@ func TestCGMDisconnect(t *testing.T) {
 	assert.Contains(t, bot.lastMessage().Text, "CGM отключён")
 }
 
+// spec: CGM-004
 func TestCGMDisconnectConfirm(t *testing.T) {
 	ctrl := gomock.NewController(t)
 	bot := &spyBot{}
@@ -389,6 +396,7 @@ func TestCGMDisconnectConfirm(t *testing.T) {
 
 // --- CGM: test ---
 
+// spec: CGM-003
 func TestCGMTest_Success(t *testing.T) {
 	ctrl := gomock.NewController(t)
 	bot := &spyBot{}
@@ -412,6 +420,7 @@ func TestCGMTest_Success(t *testing.T) {
 
 // --- CGM: no encryption key ---
 
+// spec: CGM-002
 func TestCGMShow_NoEncryptionKey(t *testing.T) {
 	ctrl := gomock.NewController(t)
 	bot := &spyBot{}

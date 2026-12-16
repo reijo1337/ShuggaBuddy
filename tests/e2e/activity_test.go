@@ -9,6 +9,7 @@ import (
 	"github.com/stretchr/testify/require"
 )
 
+// spec: ACT-001
 func TestActivityFlow_Running(t *testing.T) {
 	env := newTestEnv(t, true)
 
@@ -28,6 +29,7 @@ func TestActivityFlow_Running(t *testing.T) {
 	require.NotEmpty(t, msg)
 }
 
+// spec: ACT-002
 func TestActivityFlow_OtherType(t *testing.T) {
 	env := newTestEnv(t, true)
 

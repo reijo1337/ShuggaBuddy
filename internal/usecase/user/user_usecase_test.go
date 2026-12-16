@@ -252,6 +252,7 @@ func TestUpdateUnits_RepoError(t *testing.T) {
 	assert.Contains(t, err.Error(), "db error")
 }
 
+// spec: PROF-006
 func TestUpdateCarbsPerUnit_Valid(t *testing.T) {
 	ctrl := gomock.NewController(t)
 	userRepo := mocks.NewMockUserRepository(ctrl)
@@ -266,6 +267,7 @@ func TestUpdateCarbsPerUnit_Valid(t *testing.T) {
 	require.NoError(t, err)
 }
 
+// spec: PROF-007
 func TestUpdateCarbsPerUnit_TooLow(t *testing.T) {
 	ctrl := gomock.NewController(t)
 	userRepo := mocks.NewMockUserRepository(ctrl)
@@ -277,6 +279,7 @@ func TestUpdateCarbsPerUnit_TooLow(t *testing.T) {
 	assert.Contains(t, err.Error(), "out of range")
 }
 
+// spec: PROF-007
 func TestUpdateCarbsPerUnit_TooHigh(t *testing.T) {
 	ctrl := gomock.NewController(t)
 	userRepo := mocks.NewMockUserRepository(ctrl)
@@ -303,6 +306,7 @@ func TestUpdateCarbsPerUnit_RepoError(t *testing.T) {
 	assert.Contains(t, err.Error(), "db error")
 }
 
+// spec: PROF-015
 func TestUpdateBolusDrug_Valid(t *testing.T) {
 	ctrl := gomock.NewController(t)
 	userRepo := mocks.NewMockUserRepository(ctrl)
@@ -315,6 +319,7 @@ func TestUpdateBolusDrug_Valid(t *testing.T) {
 	assert.NoError(t, err)
 }
 
+// spec: PROF-016
 func TestUpdateBolusDrug_UnknownDrug(t *testing.T) {
 	ctrl := gomock.NewController(t)
 	userRepo := mocks.NewMockUserRepository(ctrl)

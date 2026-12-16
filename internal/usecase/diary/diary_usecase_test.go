@@ -15,6 +15,7 @@ import (
 	"github.com/gmtantsevov/shuggabuddy/internal/usecase/diary"
 )
 
+// spec: DIARY-002
 func TestGetDayEntries_Empty(t *testing.T) {
 	ctrl := gomock.NewController(t)
 	defer ctrl.Finish()
@@ -44,6 +45,7 @@ func TestGetDayEntries_Empty(t *testing.T) {
 	assert.Empty(t, entries)
 }
 
+// spec: DIARY-001
 func TestGetDayEntries_GlucoseAndFood_SortedByTime(t *testing.T) {
 	ctrl := gomock.NewController(t)
 	defer ctrl.Finish()
@@ -91,6 +93,7 @@ func TestGetDayEntries_GlucoseAndFood_SortedByTime(t *testing.T) {
 	assert.NotNil(t, entries[1].Glucose)
 }
 
+// spec: DIARY-001
 func TestGetDayEntries_AllFiveTypes(t *testing.T) {
 	ctrl := gomock.NewController(t)
 	defer ctrl.Finish()
@@ -148,6 +151,7 @@ func TestGetDayEntries_AllFiveTypes(t *testing.T) {
 	assert.Equal(t, domain.DiaryKindNote, entries[4].Kind)
 }
 
+// spec: DIARY-003
 func TestGetDayEntries_RepoError_ReturnsError(t *testing.T) {
 	ctrl := gomock.NewController(t)
 	defer ctrl.Finish()

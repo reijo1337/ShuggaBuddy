@@ -16,6 +16,7 @@ func validKey() string {
 	return hex.EncodeToString(key)
 }
 
+// spec: CGM-018
 func TestEncryptDecryptRoundTrip(t *testing.T) {
 	enc, err := NewAESTokenEncryptor(validKey())
 	require.NoError(t, err)
@@ -31,6 +32,7 @@ func TestEncryptDecryptRoundTrip(t *testing.T) {
 	assert.Equal(t, plaintext, decrypted)
 }
 
+// spec: CGM-018
 func TestEncryptProducesDifferentCiphertexts(t *testing.T) {
 	enc, err := NewAESTokenEncryptor(validKey())
 	require.NoError(t, err)
@@ -44,6 +46,7 @@ func TestEncryptProducesDifferentCiphertexts(t *testing.T) {
 	assert.NotEqual(t, c1, c2, "AES-GCM should use random nonce, producing different ciphertexts")
 }
 
+// spec: CGM-019
 func TestDecryptTamperedCiphertext(t *testing.T) {
 	enc, err := NewAESTokenEncryptor(validKey())
 	require.NoError(t, err)

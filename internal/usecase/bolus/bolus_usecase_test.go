@@ -25,6 +25,7 @@ func TestCalculateIOB_SingleDose(t *testing.T) {
 	assert.InDelta(t, 5.0, iob, 0.01)
 }
 
+// spec: BOL-007
 func TestCalculateIOB_MultipleDoses(t *testing.T) {
 	now := time.Now()
 	dia := 4.0
@@ -36,6 +37,7 @@ func TestCalculateIOB_MultipleDoses(t *testing.T) {
 	assert.InDelta(t, 8.5, iob, 0.01)
 }
 
+// spec: BOL-007
 func TestCalculateIOB_ExpiredDose(t *testing.T) {
 	now := time.Now()
 	dia := 4.0
@@ -52,6 +54,7 @@ func TestCalculateIOB_NoDoses(t *testing.T) {
 	assert.InDelta(t, 0.0, iob, 0.01)
 }
 
+// spec: BOL-007
 func TestCalculateIOB_SkipsBasalDoses(t *testing.T) {
 	now := time.Now()
 	dia := 4.0
@@ -86,6 +89,7 @@ func TestDeriveICR_Enough(t *testing.T) {
 	assert.InDelta(t, 10.0, icr, 0.01)
 }
 
+// spec: BOL-004
 func TestDeriveICR_NotEnoughChains(t *testing.T) {
 	now := time.Now()
 	foods := []domain.FoodEntry{{CarbsGrams: 60, EatenAt: now}}
@@ -97,6 +101,7 @@ func TestDeriveICR_NotEnoughChains(t *testing.T) {
 	assert.Contains(t, err.Error(), "insufficient data")
 }
 
+// spec: BOL-005
 func TestDeriveICR_OutOfRangeGlucoseExcluded(t *testing.T) {
 	now := time.Now()
 	var foods []domain.FoodEntry
@@ -142,6 +147,7 @@ func TestDeriveISF_Enough(t *testing.T) {
 	assert.InDelta(t, 2.0, isf, 0.01)
 }
 
+// spec: BOL-004
 func TestDeriveISF_NotEnoughChains(t *testing.T) {
 	now := time.Now()
 	doses := []domain.InsulinDose{{DoseUnits: 2, InsulinType: domain.InsulinTypeBolus, RecordedAt: now}}
@@ -154,6 +160,7 @@ func TestDeriveISF_NotEnoughChains(t *testing.T) {
 	assert.Contains(t, err.Error(), "insufficient data")
 }
 
+// spec: BOL-006
 func TestDeriveISF_SkipsDosesWithFood(t *testing.T) {
 	now := time.Now()
 	var foods []domain.FoodEntry
@@ -175,6 +182,7 @@ func TestDeriveISF_SkipsDosesWithFood(t *testing.T) {
 
 // --- Calculate Tests ---
 
+// spec: BOL-008
 func TestCalculate_Success(t *testing.T) {
 	ctrl := gomock.NewController(t)
 	userRepo := mocks.NewMockUserRepository(ctrl)
@@ -238,6 +246,7 @@ func TestCalculate_Success(t *testing.T) {
 	assert.InDelta(t, 3.25, rec.TotalDose, 0.1)
 }
 
+// spec: BOL-001
 func TestCalculate_NoBolusDrug(t *testing.T) {
 	ctrl := gomock.NewController(t)
 	userRepo := mocks.NewMockUserRepository(ctrl)
@@ -253,6 +262,7 @@ func TestCalculate_NoBolusDrug(t *testing.T) {
 	assert.Contains(t, err.Error(), "bolus drug not set")
 }
 
+// spec: BOL-008
 func TestCalculate_TotalFlooredToZero(t *testing.T) {
 	ctrl := gomock.NewController(t)
 	userRepo := mocks.NewMockUserRepository(ctrl)

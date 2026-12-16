@@ -1,0 +1,19 @@
+prefix: BOL
+owns:
+  - internal/delivery/telegram/bolus.go
+  - internal/usecase/bolus
+  - internal/usecase/insulincalc
+  - internal/domain/bolus.go
+  - migrations/013_bolus_calculator.sql
+scenarios:
+  BOL-001: covered
+  BOL-002: covered
+  BOL-003: covered
+  BOL-004: covered
+  BOL-005: covered
+  BOL-006: covered
+  BOL-007: covered
+  BOL-008: covered
+  BOL-009: covered
+  BOL-010: covered
+  BOL-011: covered

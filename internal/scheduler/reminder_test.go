@@ -23,6 +23,7 @@ func (s *spyMessenger) SendReminder(chatID int64, text string) error {
 	return nil
 }
 
+// spec: ACT-012
 func TestScheduler_ProcessPending_WithGlucose(t *testing.T) {
 	ctrl := gomock.NewController(t)
 	reminderRepo := mocks.NewMockReminderRepository(ctrl)
@@ -64,6 +65,7 @@ func TestScheduler_ProcessPending_WithGlucose(t *testing.T) {
 	assert.Contains(t, messenger.messages[0].Text, "4.5")
 }
 
+// spec: ACT-013
 func TestScheduler_ProcessPending_NoGlucose(t *testing.T) {
 	ctrl := gomock.NewController(t)
 	reminderRepo := mocks.NewMockReminderRepository(ctrl)
@@ -95,6 +97,7 @@ func TestScheduler_ProcessPending_NoGlucose(t *testing.T) {
 	assert.Contains(t, messenger.messages[0].Text, "замерить")
 }
 
+// spec: ACT-014
 func TestScheduler_ProcessPending_NoPending(t *testing.T) {
 	ctrl := gomock.NewController(t)
 	reminderRepo := mocks.NewMockReminderRepository(ctrl)

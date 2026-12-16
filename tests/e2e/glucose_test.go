@@ -9,6 +9,7 @@ import (
 	"github.com/stretchr/testify/require"
 )
 
+// spec: GLU-006
 func TestGlucoseFlow_InRange(t *testing.T) {
 	env := newTestEnv(t, true)
 
@@ -26,6 +27,7 @@ func TestGlucoseFlow_InRange(t *testing.T) {
 	assert.Contains(t, msg, "🟢")
 }
 
+// spec: GLU-008
 func TestGlucoseFlow_High(t *testing.T) {
 	env := newTestEnv(t, true)
 
@@ -43,6 +45,7 @@ func TestGlucoseFlow_High(t *testing.T) {
 	assert.Contains(t, msg, "🟡")
 }
 
+// spec: GLU-004
 func TestGlucoseFlow_InvalidInput(t *testing.T) {
 	env := newTestEnv(t, true)
 

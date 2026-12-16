@@ -22,6 +22,7 @@ func newTestUC(ctrl *gomock.Controller) (*UseCase, *mocks.MockUserRepository, *m
 	return uc, userRepo, insulinRepo, glucoseRepo, foodRepo
 }
 
+// spec: ADV-002
 func TestAnalyzeBasal_TrendHigh(t *testing.T) {
 	ctrl := gomock.NewController(t)
 	uc, userRepo, insulinRepo, glucoseRepo, foodRepo := newTestUC(ctrl)
@@ -54,6 +55,7 @@ func TestAnalyzeBasal_TrendHigh(t *testing.T) {
 	assert.Greater(t, advice.Basal.SuggestedDose, advice.Basal.CurrentDose)
 }
 
+// spec: ADV-003
 func TestAnalyzeBasal_TrendLow(t *testing.T) {
 	ctrl := gomock.NewController(t)
 	uc, userRepo, insulinRepo, glucoseRepo, foodRepo := newTestUC(ctrl)
@@ -82,6 +84,7 @@ func TestAnalyzeBasal_TrendLow(t *testing.T) {
 	assert.Less(t, advice.Basal.SuggestedDose, advice.Basal.CurrentDose)
 }
 
+// spec: ADV-004
 func TestAnalyzeBasal_TrendStable(t *testing.T) {
 	ctrl := gomock.NewController(t)
 	uc, userRepo, insulinRepo, glucoseRepo, foodRepo := newTestUC(ctrl)
@@ -110,6 +113,7 @@ func TestAnalyzeBasal_TrendStable(t *testing.T) {
 	assert.Equal(t, 18.0, advice.Basal.SuggestedDose)
 }
 
+// spec: ADV-005
 func TestAnalyzeBasal_NoDose(t *testing.T) {
 	ctrl := gomock.NewController(t)
 	uc, userRepo, insulinRepo, glucoseRepo, foodRepo := newTestUC(ctrl)
@@ -127,6 +131,7 @@ func TestAnalyzeBasal_NoDose(t *testing.T) {
 	assert.Nil(t, advice.Bolus)
 }
 
+// spec: ADV-005
 func TestAnalyzeBasal_InsufficientData(t *testing.T) {
 	ctrl := gomock.NewController(t)
 	uc, userRepo, insulinRepo, glucoseRepo, foodRepo := newTestUC(ctrl)
@@ -153,6 +158,7 @@ func TestAnalyzeBasal_InsufficientData(t *testing.T) {
 	assert.Nil(t, advice.Basal)
 }
 
+// spec: ADV-006
 func TestAnalyzeBolus_ICRIncreased(t *testing.T) {
 	ctrl := gomock.NewController(t)
 	uc, userRepo, insulinRepo, glucoseRepo, foodRepo := newTestUC(ctrl)
@@ -192,6 +198,7 @@ func TestAnalyzeBolus_ICRIncreased(t *testing.T) {
 	assert.Equal(t, domain.TrendHigh, advice.Bolus.ICRTrend)
 }
 
+// spec: ADV-007
 func TestAnalyzeBolus_InsufficientData(t *testing.T) {
 	ctrl := gomock.NewController(t)
 	uc, userRepo, insulinRepo, glucoseRepo, foodRepo := newTestUC(ctrl)
@@ -241,6 +248,7 @@ func TestAnalyze_BothAvailable(t *testing.T) {
 	assert.Nil(t, advice.Bolus)
 }
 
+// spec: ADV-008
 func TestAnalyze_NeitherAvailable(t *testing.T) {
 	ctrl := gomock.NewController(t)
 	uc, userRepo, insulinRepo, glucoseRepo, foodRepo := newTestUC(ctrl)

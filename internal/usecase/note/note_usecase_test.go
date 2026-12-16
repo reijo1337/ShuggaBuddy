@@ -14,6 +14,7 @@ import (
 	"github.com/gmtantsevov/shuggabuddy/internal/usecase/note"
 )
 
+// spec: NOTE-003
 func TestSaveNote_Wellbeing(t *testing.T) {
 	ctrl := gomock.NewController(t)
 	repo := mocks.NewMockNoteRepository(ctrl)
@@ -37,6 +38,7 @@ func TestSaveNote_Wellbeing(t *testing.T) {
 	require.NoError(t, err)
 }
 
+// spec: NOTE-006
 func TestSaveNote_FreeText(t *testing.T) {
 	ctrl := gomock.NewController(t)
 	repo := mocks.NewMockNoteRepository(ctrl)

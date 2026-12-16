@@ -1,0 +1,27 @@
+prefix: PROF
+owns:
+  - internal/delivery/telegram/profile.go
+  - internal/usecase/user
+  - internal/domain/user.go
+  - internal/repository/postgres/user_repo.go
+  - migrations/001_create_users.sql
+  - migrations/005_add_carbs_per_unit.sql
+  - migrations/011_user_settings.sql
+  - migrations/012_user_timezone.sql
+scenarios:
+  PROF-001: covered
+  PROF-002: covered
+  PROF-003: covered
+  PROF-004: covered
+  PROF-005: covered
+  PROF-006: covered
+  PROF-007: covered
+  PROF-008: covered
+  PROF-009: covered
+  PROF-010: covered
+  PROF-011: covered
+  PROF-012: covered
+  PROF-013: covered
+  PROF-014: covered
+  PROF-015: covered
+  PROF-016: covered

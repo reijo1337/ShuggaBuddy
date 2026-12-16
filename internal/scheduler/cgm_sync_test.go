@@ -23,6 +23,7 @@ func (m *mockSyncer) SyncUser(_ context.Context, conn *domain.CGMConnection) err
 	return m.err
 }
 
+// spec: CGM-015
 func TestCGMSyncProcessAllIteratesConnections(t *testing.T) {
 	ctrl := gomock.NewController(t)
 	cgmRepo := mocks.NewMockCGMConnectionRepository(ctrl)
@@ -42,6 +43,7 @@ func TestCGMSyncProcessAllIteratesConnections(t *testing.T) {
 	assert.Equal(t, []int64{10, 20, 30}, syncer.calls)
 }
 
+// spec: CGM-015
 func TestCGMSyncProcessAllContinuesOnError(t *testing.T) {
 	ctrl := gomock.NewController(t)
 	cgmRepo := mocks.NewMockCGMConnectionRepository(ctrl)
@@ -60,6 +62,7 @@ func TestCGMSyncProcessAllContinuesOnError(t *testing.T) {
 	assert.Len(t, syncer.calls, 2, "should attempt all users even with errors")
 }
 
+// spec: CGM-016
 func TestCGMSyncProcessAllHandlesRepoError(t *testing.T) {
 	ctrl := gomock.NewController(t)
 	cgmRepo := mocks.NewMockCGMConnectionRepository(ctrl)

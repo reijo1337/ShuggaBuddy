@@ -14,6 +14,7 @@ import (
 	"github.com/gmtantsevov/shuggabuddy/internal/domain"
 )
 
+// spec: ACT-007
 func TestActivityHappyPath_Running(t *testing.T) {
 	ctrl := gomock.NewController(t)
 	bot := &spyBot{}
@@ -94,6 +95,7 @@ func TestActivityHappyPath_Other_CustomType(t *testing.T) {
 	assert.Contains(t, msg.Text, "минут")
 }
 
+// spec: ACT-004
 func TestActivityDurationQuickButtons(t *testing.T) {
 	durations := []struct {
 		callback string
@@ -125,6 +127,7 @@ func TestActivityDurationQuickButtons(t *testing.T) {
 	}
 }
 
+// spec: ACT-004
 func TestActivityDurationManualInput_Valid(t *testing.T) {
 	ctrl := gomock.NewController(t)
 	bot := &spyBot{}
@@ -141,6 +144,7 @@ func TestActivityDurationManualInput_Valid(t *testing.T) {
 	assert.Contains(t, msg.Text, "интенсивность")
 }
 
+// spec: ACT-005
 func TestActivityDurationManualInput_Invalid(t *testing.T) {
 	ctrl := gomock.NewController(t)
 	bot := &spyBot{}
@@ -157,6 +161,7 @@ func TestActivityDurationManualInput_Invalid(t *testing.T) {
 	assert.Contains(t, msg.Text, "от 1 до 600")
 }
 
+// spec: ACT-005
 func TestActivityDurationManualInput_OutOfRange(t *testing.T) {
 	ctrl := gomock.NewController(t)
 	bot := &spyBot{}
@@ -173,6 +178,7 @@ func TestActivityDurationManualInput_OutOfRange(t *testing.T) {
 	assert.Contains(t, msg.Text, "от 1 до 600")
 }
 
+// spec: ACT-007
 func TestActivityImpactLow(t *testing.T) {
 	ctrl := gomock.NewController(t)
 	bot := &spyBot{}
@@ -199,6 +205,7 @@ func TestActivityImpactLow(t *testing.T) {
 	assert.Contains(t, msg.Text, "Незначительное влияние")
 }
 
+// spec: ACT-008
 func TestActivityHistory(t *testing.T) {
 	ctrl := gomock.NewController(t)
 	bot := &spyBot{}

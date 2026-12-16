@@ -96,6 +96,8 @@ func newTestEnvWithCGM(t *testing.T, cgmUC *cgm.UseCase) *testEnv {
 	return env
 }
 
+// spec: CGM-004
+// spec: CGM-005
 func TestCGMConnectAndSync(t *testing.T) {
 	now := time.Now().UTC().Truncate(time.Millisecond)
 	entries := []nightscout.Entry{
@@ -208,6 +210,7 @@ func TestCGMConnectAndSync(t *testing.T) {
 	assert.Equal(t, int64(2), glucoseCnt)
 }
 
+// spec: CGM-007
 func TestCGMConnectAuthFailure(t *testing.T) {
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		w.WriteHeader(http.StatusUnauthorized)
@@ -238,6 +241,7 @@ func TestCGMConnectAuthFailure(t *testing.T) {
 	assert.Equal(t, int64(0), cnt)
 }
 
+// spec: CGM-001
 func TestCGMShowsProviderSelectionWhenNotConnected(t *testing.T) {
 	glucoseRepo := postgresrepo.NewGlucoseRepo(testPool)
 	cgmRepo := postgresrepo.NewCGMConnectionRepo(testPool)
@@ -268,6 +272,7 @@ func TestCGMShowsProviderSelectionWhenNotConnected(t *testing.T) {
 	assert.Contains(t, msg, "LibreView")
 }
 
+// spec: CGM-009
 func TestCGMLibreLinkUpConnectAndSync(t *testing.T) {
 	now := time.Now().UTC().Truncate(time.Second)
 
@@ -401,6 +406,7 @@ func TestCGMLibreLinkUpConnectAndSync(t *testing.T) {
 	assert.Equal(t, int64(0), cnt)
 }
 
+// spec: CGM-011
 func TestCGMLibreLinkUpAuthFailure(t *testing.T) {
 	// Mock LibreLinkUp API rejecting the credentials (status 2 = unauthorized).
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {

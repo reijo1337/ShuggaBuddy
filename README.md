@@ -54,6 +54,20 @@ make migrate
 make run
 ```
 
+## Разработка по спецификациям
+
+Сценарии бота и их связи с тестами описаны в [OpenSpec](openspec/specs/).
+Порядок работы и пример изменения есть в [SDD.md](SDD.md).
+Для проверок нужны Go, Docker и Node.js 22 с npm.
+
+```bash
+make spec-status             # сводка покрытия
+make spec-cover cap=glucose  # сценарии и тесты одного раздела
+make spec-check              # проверка спецификаций и изменений кода
+make pre-push                # полная проверка перед отправкой
+make install-hooks           # по желанию, автоматическая проверка в этом клоне
+```
+
 ## Тесты
 
 ```bash

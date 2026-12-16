@@ -1,0 +1,11 @@
+prefix: DIARY
+owns:
+  - internal/delivery/telegram/diary.go
+  - internal/usecase/diary
+scenarios:
+  DIARY-001: covered
+  DIARY-002: covered
+  DIARY-003: covered
+  DIARY-004: covered
+  DIARY-005: covered
+  DIARY-006: covered

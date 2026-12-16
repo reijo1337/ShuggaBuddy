@@ -27,6 +27,7 @@ func (s *stubEncryptor) Decrypt(ciphertext string) (string, error) {
 	return ciphertext, nil
 }
 
+// spec: CGM-006
 func TestAddConnectionNightscoutRejectsHTTP(t *testing.T) {
 	ctrl := gomock.NewController(t)
 	cgmRepo := mocks.NewMockCGMConnectionRepository(ctrl)
@@ -39,6 +40,7 @@ func TestAddConnectionNightscoutRejectsHTTP(t *testing.T) {
 	assert.Contains(t, err.Error(), "HTTPS")
 }
 
+// spec: CGM-006
 func TestAddConnectionNightscoutAllowsLocalhost(t *testing.T) {
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
 		_, _ = w.Write([]byte(`{"status":"ok"}`))
@@ -88,6 +90,7 @@ func TestAddConnectionLibreLinkUpValidatesEmailBeforeConnect(t *testing.T) {
 	assert.NotContains(t, err.Error(), "invalid email")
 }
 
+// spec: CGM-010
 func TestAddConnectionLibreLinkUpRejectsInvalidEmail(t *testing.T) {
 	ctrl := gomock.NewController(t)
 	cgmRepo := mocks.NewMockCGMConnectionRepository(ctrl)
@@ -159,6 +162,7 @@ func TestSyncUserFetchesAndSaves(t *testing.T) {
 	_ = readings // readings shown for documentation; actual data comes from nightscout client
 }
 
+// spec: CGM-017
 func TestSyncUserHandlesEmptyResponse(t *testing.T) {
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
 		w.Header().Set("Content-Type", "application/json")
@@ -204,6 +208,7 @@ func TestSyncUserUnknownProvider(t *testing.T) {
 	assert.Contains(t, err.Error(), "unknown provider")
 }
 
+// spec: CGM-020
 func TestGetConnectionRedactsToken(t *testing.T) {
 	ctrl := gomock.NewController(t)
 	cgmRepo := mocks.NewMockCGMConnectionRepository(ctrl)
@@ -303,6 +308,7 @@ func TestValidateEmail(t *testing.T) {
 	}
 }
 
+// spec: CGM-003
 func TestTestConnectionUsesCorrectProvider(t *testing.T) {
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
 		_, _ = w.Write([]byte(`{"status":"ok"}`))

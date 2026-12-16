@@ -9,6 +9,7 @@ import (
 	"github.com/stretchr/testify/require"
 )
 
+// spec: INS-002
 func TestInsulinFlow_Basal(t *testing.T) {
 	env := newTestEnv(t, true)
 
@@ -32,6 +33,7 @@ func TestInsulinFlow_Basal(t *testing.T) {
 	require.Greater(t, env.bot.sentCount(), 0)
 }
 
+// spec: INS-003
 func TestInsulinFlow_ManualBolus(t *testing.T) {
 	env := newTestEnv(t, true)
 

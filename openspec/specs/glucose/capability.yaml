@@ -1,0 +1,16 @@
+prefix: GLU
+owns:
+  - internal/delivery/telegram/glucose.go
+  - internal/usecase/glucose
+  - internal/domain/glucose.go
+  - internal/repository/postgres/glucose_repo.go
+  - migrations/002_create_glucose_readings.sql
+scenarios:
+  GLU-001: covered
+  GLU-002: covered
+  GLU-003: covered
+  GLU-004: covered
+  GLU-005: covered
+  GLU-006: covered
+  GLU-007: covered
+  GLU-008: covered
