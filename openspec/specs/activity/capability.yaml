@@ -1,0 +1,28 @@
+prefix: ACT
+owns:
+  - internal/delivery/telegram/activity.go
+  - internal/delivery/telegram/analytics.go
+  - internal/usecase/activity
+  - internal/domain/activity.go
+  - internal/domain/reminder.go
+  - internal/repository/postgres/activity_repo.go
+  - internal/repository/postgres/reminder_repo.go
+  - internal/scheduler/reminder.go
+  - migrations/007_create_activity_entries.sql
+  - migrations/008_add_activity_intensity.sql
+  - migrations/009_create_reminders.sql
+scenarios:
+  ACT-001: covered
+  ACT-002: covered
+  ACT-003: covered
+  ACT-004: covered
+  ACT-005: covered
+  ACT-006: covered
+  ACT-007: covered
+  ACT-008: covered
+  ACT-009: covered
+  ACT-010: covered
+  ACT-011: covered
+  ACT-012: covered
+  ACT-013: covered
+  ACT-014: covered

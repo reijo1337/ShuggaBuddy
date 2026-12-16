@@ -17,6 +17,7 @@ import (
 
 // --- Callback: menu:insulin ---
 
+// spec: INS-001
 func TestHandleCallback_InsulinStart(t *testing.T) {
 	ctrl := gomock.NewController(t)
 	bot := &spyBot{}
@@ -90,6 +91,7 @@ func TestHandleInsulinDoseInput_Valid_NoAnomaly(t *testing.T) {
 
 // --- Dose input: invalid text ---
 
+// spec: INS-004
 func TestHandleInsulinDoseInput_InvalidText(t *testing.T) {
 	ctrl := gomock.NewController(t)
 	bot := &spyBot{}
@@ -111,6 +113,7 @@ func TestHandleInsulinDoseInput_InvalidText(t *testing.T) {
 
 // --- Dose input: zero ---
 
+// spec: INS-004
 func TestHandleInsulinDoseInput_Zero(t *testing.T) {
 	ctrl := gomock.NewController(t)
 	bot := &spyBot{}
@@ -132,6 +135,7 @@ func TestHandleInsulinDoseInput_Zero(t *testing.T) {
 
 // --- Dose input: anomalously large → warning with confirm/cancel ---
 
+// spec: INS-006
 func TestHandleInsulinDoseInput_Anomalous_ShowsWarning(t *testing.T) {
 	ctrl := gomock.NewController(t)
 	bot := &spyBot{}
@@ -172,6 +176,7 @@ func TestHandleInsulinDoseInput_Anomalous_ShowsWarning(t *testing.T) {
 
 // --- Confirm anomalous dose → drug prompt ---
 
+// spec: INS-007
 func TestHandleCallback_InsulinConfirm(t *testing.T) {
 	ctrl := gomock.NewController(t)
 	bot := &spyBot{}
@@ -195,6 +200,7 @@ func TestHandleCallback_InsulinConfirm(t *testing.T) {
 
 // --- Skip drug → save ---
 
+// spec: INS-009
 func TestHandleCallback_InsulinSkipDrug(t *testing.T) {
 	ctrl := gomock.NewController(t)
 	bot := &spyBot{}
@@ -227,6 +233,7 @@ func TestHandleCallback_InsulinSkipDrug(t *testing.T) {
 
 // --- Drug name input → save with drug ---
 
+// spec: INS-009
 func TestHandleInsulinDrugInput_WithDrug(t *testing.T) {
 	ctrl := gomock.NewController(t)
 	bot := &spyBot{}
@@ -258,6 +265,7 @@ func TestHandleInsulinDrugInput_WithDrug(t *testing.T) {
 
 // --- SaveDose error ---
 
+// spec: INS-010
 func TestHandleInsulinDrugInput_SaveError(t *testing.T) {
 	ctrl := gomock.NewController(t)
 	bot := &spyBot{}
@@ -287,6 +295,7 @@ func TestHandleInsulinDrugInput_SaveError(t *testing.T) {
 
 // --- Cancel anomalous dose → back to menu ---
 
+// spec: INS-008
 func TestHandleCallback_InsulinCancel(t *testing.T) {
 	ctrl := gomock.NewController(t)
 	bot := &spyBot{}

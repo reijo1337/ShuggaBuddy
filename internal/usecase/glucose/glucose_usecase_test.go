@@ -14,6 +14,7 @@ import (
 	"github.com/gmtantsevov/shuggabuddy/internal/usecase/glucose"
 )
 
+// spec: GLU-006
 func TestSaveReading_Mmol_Valid(t *testing.T) {
 	ctrl := gomock.NewController(t)
 	repo := mocks.NewMockGlucoseRepository(ctrl)
@@ -32,6 +33,7 @@ func TestSaveReading_Mmol_Valid(t *testing.T) {
 	require.NoError(t, err)
 }
 
+// spec: GLU-003
 func TestSaveReading_Mmol_TooLow(t *testing.T) {
 	ctrl := gomock.NewController(t)
 	repo := mocks.NewMockGlucoseRepository(ctrl)
@@ -42,6 +44,7 @@ func TestSaveReading_Mmol_TooLow(t *testing.T) {
 	assert.Contains(t, err.Error(), "out of range")
 }
 
+// spec: GLU-003
 func TestSaveReading_Mmol_TooHigh(t *testing.T) {
 	ctrl := gomock.NewController(t)
 	repo := mocks.NewMockGlucoseRepository(ctrl)
@@ -52,6 +55,7 @@ func TestSaveReading_Mmol_TooHigh(t *testing.T) {
 	assert.Contains(t, err.Error(), "out of range")
 }
 
+// spec: GLU-001
 func TestSaveReading_Mgdl_Valid(t *testing.T) {
 	ctrl := gomock.NewController(t)
 	repo := mocks.NewMockGlucoseRepository(ctrl)
@@ -69,6 +73,7 @@ func TestSaveReading_Mgdl_Valid(t *testing.T) {
 	require.NoError(t, err)
 }
 
+// spec: GLU-003
 func TestSaveReading_Mgdl_TooLow(t *testing.T) {
 	ctrl := gomock.NewController(t)
 	repo := mocks.NewMockGlucoseRepository(ctrl)
@@ -79,6 +84,7 @@ func TestSaveReading_Mgdl_TooLow(t *testing.T) {
 	assert.Contains(t, err.Error(), "out of range")
 }
 
+// spec: GLU-003
 func TestSaveReading_Mgdl_TooHigh(t *testing.T) {
 	ctrl := gomock.NewController(t)
 	repo := mocks.NewMockGlucoseRepository(ctrl)
@@ -113,6 +119,7 @@ func TestSaveReading_RepoError(t *testing.T) {
 	assert.Contains(t, err.Error(), "db error")
 }
 
+// spec: GLU-002
 func TestSaveReading_BoundaryValues(t *testing.T) {
 	tests := []struct {
 		name  string
@@ -141,6 +148,7 @@ func TestSaveReading_BoundaryValues(t *testing.T) {
 	}
 }
 
+// spec: GLU-005
 func TestGetLastReadings(t *testing.T) {
 	ctrl := gomock.NewController(t)
 	repo := mocks.NewMockGlucoseRepository(ctrl)
@@ -161,6 +169,7 @@ func TestGetLastReadings(t *testing.T) {
 	assert.Equal(t, 5.4, readings[0].ValueMmol)
 }
 
+// spec: GLU-005
 func TestGetLastReadings_Empty(t *testing.T) {
 	ctrl := gomock.NewController(t)
 	repo := mocks.NewMockGlucoseRepository(ctrl)
@@ -194,6 +203,7 @@ func TestFormatValue_Mmol(t *testing.T) {
 	assert.Equal(t, "5.4", result)
 }
 
+// spec: GLU-001
 func TestFormatValue_Mgdl(t *testing.T) {
 	result := glucose.FormatValue(5.55, domain.UnitsMgdl)
 	// 5.55 * 18.0182 ≈ 100

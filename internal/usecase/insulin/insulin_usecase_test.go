@@ -14,6 +14,7 @@ import (
 	"github.com/gmtantsevov/shuggabuddy/internal/usecase/insulin"
 )
 
+// spec: INS-003
 func TestSaveDose_Valid_Bolus(t *testing.T) {
 	ctrl := gomock.NewController(t)
 	repo := mocks.NewMockInsulinRepository(ctrl)
@@ -51,6 +52,7 @@ func TestSaveDose_Valid_Basal_NoDrug(t *testing.T) {
 	require.NoError(t, err)
 }
 
+// spec: INS-004
 func TestSaveDose_ZeroDose_Error(t *testing.T) {
 	ctrl := gomock.NewController(t)
 	repo := mocks.NewMockInsulinRepository(ctrl)
@@ -61,6 +63,7 @@ func TestSaveDose_ZeroDose_Error(t *testing.T) {
 	assert.Contains(t, err.Error(), "dose must be positive")
 }
 
+// spec: INS-004
 func TestSaveDose_NegativeDose_Error(t *testing.T) {
 	ctrl := gomock.NewController(t)
 	repo := mocks.NewMockInsulinRepository(ctrl)
@@ -71,6 +74,7 @@ func TestSaveDose_NegativeDose_Error(t *testing.T) {
 	assert.Contains(t, err.Error(), "dose must be positive")
 }
 
+// spec: INS-005
 func TestSaveDose_TooHighDose_Error(t *testing.T) {
 	ctrl := gomock.NewController(t)
 	repo := mocks.NewMockInsulinRepository(ctrl)
@@ -81,6 +85,7 @@ func TestSaveDose_TooHighDose_Error(t *testing.T) {
 	assert.Contains(t, err.Error(), "out of range")
 }
 
+// spec: INS-005
 func TestSaveDose_MaxBoundary_OK(t *testing.T) {
 	ctrl := gomock.NewController(t)
 	repo := mocks.NewMockInsulinRepository(ctrl)
@@ -130,6 +135,7 @@ func TestGetLastDoses_RepoError(t *testing.T) {
 	assert.Error(t, err)
 }
 
+// spec: INS-006
 func TestIsAnomalousDose(t *testing.T) {
 	tests := []struct {
 		dose        float64

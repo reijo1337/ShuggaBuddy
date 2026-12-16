@@ -44,6 +44,7 @@ func TestHandleGlucoseStep_InRangeIndicator(t *testing.T) {
 }
 
 // TestHandleGlucoseStep_LowIndicator verifies that a low reading appends 🔴.
+// spec: GLU-007
 func TestHandleGlucoseStep_LowIndicator(t *testing.T) {
 	ctrl := gomock.NewController(t)
 	bot := &spyBot{}
@@ -90,6 +91,7 @@ func TestHandleGlucoseStep_HighIndicator(t *testing.T) {
 }
 
 // TestHandleGlucoseStep_InvalidInput_NoIndicator verifies that invalid input sends no indicator.
+// spec: GLU-004
 func TestHandleGlucoseStep_InvalidInput_NoIndicator(t *testing.T) {
 	bot := &spyBot{}
 	loc := newTestLocalizer(t)

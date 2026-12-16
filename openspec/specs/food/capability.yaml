@@ -1,0 +1,17 @@
+prefix: FOOD
+owns:
+  - internal/delivery/telegram/food.go
+  - internal/usecase/food
+  - internal/domain/food.go
+  - internal/repository/postgres/food_repo.go
+  - migrations/004_add_food_entries.sql
+scenarios:
+  FOOD-001: covered
+  FOOD-002: covered
+  FOOD-003: covered
+  FOOD-004: covered
+  FOOD-005: covered
+  FOOD-006: covered
+  FOOD-007: covered
+  FOOD-008: covered
+  FOOD-009: covered

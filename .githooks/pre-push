@@ -1,0 +1,35 @@
+#!/bin/sh
+set -eu
+
+check=false
+ready=false
+while read -r local_ref local_sha remote_ref remote_sha; do
+    case "$remote_ref" in
+        refs/heads/*) ;;
+        *) continue ;;
+    esac
+    [ "$local_ref" != "(delete)" ] || continue
+    if [ "$local_sha" != "$(git rev-parse HEAD)" ]; then
+        echo "Для проверки переключитесь на отправляемую ветку $local_ref." >&2
+        exit 1
+    fi
+    check=true
+    if [ "$remote_ref" = refs/heads/main ]; then
+        ready=true
+        case "$remote_sha" in
+            *[!0]*) export SPEC_BASE="$remote_sha" ;;
+        esac
+    fi
+done
+
+$check || exit 0
+if [ -n "$(git status --porcelain)" ]; then
+    echo "Для проверки отправляемого HEAD нужно чистое рабочее дерево. Для проверки локальных правок запустите make pre-push." >&2
+    exit 1
+fi
+# Тесты specctl запускают git в собственных временных репозиториях.
+unset $(git rev-parse --local-env-vars)
+make pre-push
+if $ready; then
+    go run ./tools/specctl ready
+fi

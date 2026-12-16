@@ -14,12 +14,24 @@ ShuggaBuddy — Telegram-бот, карманный помощник для лю
 
 **Локализация:** русский (единственный язык, архитектура готова к мультиязычности)
 
+## SDD и OpenSpec
+
+- Перед изменением поведения прочитай [SDD.md](SDD.md), соответствующие `openspec/specs/<capability>/spec.md`, `capability.yaml` и активные изменения. Проверь `make spec-cover cap=<capability>`.
+- Сначала создай change через `make spec-new name=<change-id>` и опиши дельту. Для исправления ошибки зафиксируй воспроизведение. Сохраняй существующие ID сценариев.
+- В той же ветке обнови `owns`, статусы сценариев, тесты с `// spec: PREFIX-NNN` и пользовательскую документацию. Каждый автоматизируемый случай должен проверять результат из THEN.
+- До отправки изменений выполни `make pre-push`. Оставь change на время ревью. После ревью перед слиянием выполни `make spec-archive name=<change-id>` и `make spec-merge-check`.
+- Не создавай коммит или PR без отдельного поручения пользователя.
+
 ## Commands
 
 ```bash
 make run          # go run ./cmd/bot/main.go (требует .env)
 make build        # собрать бинарник в bin/shuggabuddy
 make test         # go test -v -race ./...
+make test-e2e     # сценарии Telegram с временным PostgreSQL
+make spec-status  # карта покрытия и активные changes
+make spec-check   # OpenSpec, привязки тестов и изменения относительно origin/main
+make pre-push     # spec-check, lint, test, test-e2e, build
 make lint         # golangci-lint в Docker
 make fmt          # авто-форматирование через golangci-lint
 make migrate      # применить все миграции (goose)
@@ -38,7 +50,7 @@ make migrate-down # откатить последнюю миграцию
 
 Ниже — список реализованного функционала. **Обновлять при каждом изменении** (и файл в `docs/features/`, и эту таблицу).
 
-Детальные описания — в `docs/features/`. Читай нужный файл при работе с конкретной фичей.
+Пользовательские описания находятся в `docs/features/`. Проверяемые сценарии перечислены в [каталоге спецификаций](SDD.md#каталог-сценариев).
 
 | Фича | Файл | Краткое описание |
 |------|------|-----------------|
@@ -48,6 +60,7 @@ make migrate-down # откатить последнюю миграцию
 | Еда | [food.md](docs/features/food.md) | Запись углеводов (г / ХЕ), примечание, выбор времени |
 | Инсулин | [insulin.md](docs/features/insulin.md) | Запись инъекций (болюс/базальный), валидация дозы |
 | Калькулятор болюса | [bolus-calculator.md](docs/features/bolus-calculator.md) | Расчёт дозы по ICR/ISF/IOB из истории данных |
+| Активность | [spec.md](openspec/specs/activity/spec.md) | Занятия, анализ замеров и напоминания |
 | Заметки | [notes.md](docs/features/notes.md) | Самочувствие, болезнь, стресс, свободный текст |
 | Дневник | [diary.md](docs/features/diary.md) | Хронологический фид записей, навигация по дням |
 | Рекомендации по дозам | [dose-advisor.md](docs/features/dose-advisor.md) | Тренд-анализ базального/болюсного, автоуведомления |
@@ -143,8 +156,7 @@ delivery → usecase → domain ← repository
 
 ## CI/CD
 
-- GitHub Actions: `.github/workflows/ci.yml` (линтер), `.github/workflows/test.yml` (тесты)
-- Docker-образа для деплоя нет — бот запускается как бинарник
+- В GitHub Actions сборку и линтер запускает `build.yml`, тесты — `test.yml` и `e2e.yml`, проверки OpenSpec и архивации — `spec.yml`.
 
 ---
 
@@ -154,6 +166,7 @@ delivery → usecase → domain ← repository
 - `golangci-lint` запускается через Docker (не требует локальной установки)
 - `handleCallback` (роутер callback-кнопок) находится в `user.go`, а не в `handler.go`
 - `analytics.go` и `session.go` в delivery — вспомогательные модули, не привязаны к отдельным хэндлерам
+- `make test-e2e` поднимает зависимости через testcontainers (Docker). Makefile берёт адрес из активного контекста Docker. Для нестандартного сокета можно явно задать `DOCKER_HOST` и `TESTCONTAINERS_DOCKER_SOCKET_OVERRIDE`.
 
 ---
 
@@ -163,9 +176,8 @@ delivery → usecase → domain ← repository
 
 После любых реализаций убедись в том что:
 
-1. Код отформатирован (`make fmt`)
-2. Линтинг проходит (`make lint`)
-3. Тесты проходят (`make test` и `make test-e2e`)
+1. Код отформатирован (`make fmt`).
+2. Полный набор проверок проходит (`make pre-push`).
 
 ### New Bot Action (inline-кнопка)
 

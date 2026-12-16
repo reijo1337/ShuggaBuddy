@@ -33,6 +33,7 @@ func testLocalizer(t *testing.T) *i18n.Localizer {
 	return loc
 }
 
+// spec: ADV-013
 func TestAdvisorScheduler_ProcessPending_SendsAdvice(t *testing.T) {
 	ctrl := gomock.NewController(t)
 	userRepo := mocks.NewMockUserRepository(ctrl)
@@ -68,6 +69,7 @@ func TestAdvisorScheduler_ProcessPending_SendsAdvice(t *testing.T) {
 	assert.Contains(t, messenger.messages[0].Text, "11.5")
 }
 
+// spec: ADV-014
 func TestAdvisorScheduler_ProcessPending_SkipsNoData(t *testing.T) {
 	ctrl := gomock.NewController(t)
 	userRepo := mocks.NewMockUserRepository(ctrl)
@@ -91,6 +93,7 @@ func TestAdvisorScheduler_ProcessPending_SkipsNoData(t *testing.T) {
 	assert.Empty(t, messenger.messages)
 }
 
+// spec: ADV-014
 func TestAdvisorScheduler_ProcessPending_NoPendingUsers(t *testing.T) {
 	ctrl := gomock.NewController(t)
 	userRepo := mocks.NewMockUserRepository(ctrl)

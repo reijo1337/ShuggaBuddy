@@ -41,6 +41,7 @@ func TestGetEntriesSuccess(t *testing.T) {
 	assert.Equal(t, "SingleUp", *result[1].Trend)
 }
 
+// spec: CGM-008
 func TestGetEntriesFiltersSGVZero(t *testing.T) {
 	entries := []Entry{
 		{ID: "1", SGV: 120, Direction: "Flat", DateMs: time.Date(2026, 4, 18, 12, 0, 0, 0, time.UTC).UnixMilli(), Type: "sgv"},

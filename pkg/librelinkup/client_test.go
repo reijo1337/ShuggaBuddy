@@ -56,6 +56,7 @@ func TestLoginSuccess(t *testing.T) {
 	assert.Equal(t, "test-jwt-token", c.authToken)
 }
 
+// spec: CGM-013
 func TestLoginRedirect(t *testing.T) {
 	callCount := 0
 
@@ -256,6 +257,7 @@ func TestGetConnectionsSuccess(t *testing.T) {
 	assert.Equal(t, "patient-uuid-123", c.patientID)
 }
 
+// spec: CGM-012
 func TestGetConnectionsNoPatients(t *testing.T) {
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
 		w.Header().Set("Content-Type", "application/json")
@@ -342,6 +344,7 @@ func TestGetEntriesSuccess(t *testing.T) {
 	assert.Equal(t, "FortyFiveUp", *readings[1].Trend)
 }
 
+// spec: CGM-014
 func TestGetEntriesFiltersSince(t *testing.T) {
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Content-Type", "application/json")
@@ -386,6 +389,7 @@ func TestGetEntriesFiltersSince(t *testing.T) {
 	assert.InDelta(t, 140.0/mgdlToMmol, readings[1].ValueMmol, 0.01)
 }
 
+// spec: CGM-014
 func TestGetEntriesFiltersInvalidValues(t *testing.T) {
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Content-Type", "application/json")
@@ -493,6 +497,7 @@ func TestVerifyConnectionSuccess(t *testing.T) {
 	assert.Equal(t, "p-abc", c.patientID)
 }
 
+// spec: CGM-014
 func TestGetEntriesLimitsCount(t *testing.T) {
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Content-Type", "application/json")
@@ -546,12 +551,14 @@ func TestNewClientWithoutRegion(t *testing.T) {
 	assert.Equal(t, "https://api.libreview.io", c.baseURL)
 }
 
+// spec: CGM-013
 func TestNewClientRURegion(t *testing.T) {
 	c := NewClient("u@e.com", "pass", "ru", 1)
 	assert.Equal(t, "ru", c.region)
 	assert.Equal(t, "https://api.libreview.ru", c.baseURL)
 }
 
+// spec: CGM-013
 func TestRURegionUsesLLUPrefix(t *testing.T) {
 	var paths []string
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {

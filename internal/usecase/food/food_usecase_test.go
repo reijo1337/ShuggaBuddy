@@ -17,6 +17,7 @@ import (
 
 var now = time.Date(2025, 3, 10, 13, 45, 0, 0, time.UTC)
 
+// spec: FOOD-006
 func TestSaveEntry_Valid(t *testing.T) {
 	ctrl := gomock.NewController(t)
 	repo := mocks.NewMockFoodRepository(ctrl)
@@ -36,6 +37,7 @@ func TestSaveEntry_Valid(t *testing.T) {
 	require.NoError(t, err)
 }
 
+// spec: FOOD-005
 func TestSaveEntry_TooLow(t *testing.T) {
 	ctrl := gomock.NewController(t)
 	repo := mocks.NewMockFoodRepository(ctrl)
@@ -46,6 +48,7 @@ func TestSaveEntry_TooLow(t *testing.T) {
 	assert.Contains(t, err.Error(), "out of range")
 }
 
+// spec: FOOD-005
 func TestSaveEntry_TooHigh(t *testing.T) {
 	ctrl := gomock.NewController(t)
 	repo := mocks.NewMockFoodRepository(ctrl)
@@ -56,6 +59,7 @@ func TestSaveEntry_TooHigh(t *testing.T) {
 	assert.Contains(t, err.Error(), "out of range")
 }
 
+// spec: FOOD-004
 func TestSaveEntry_BoundaryValues(t *testing.T) {
 	tests := []struct {
 		name  string

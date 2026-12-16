@@ -14,6 +14,7 @@ import (
 	"github.com/gmtantsevov/shuggabuddy/internal/domain"
 )
 
+// spec: NOTE-001
 func TestHandleNoteStart(t *testing.T) {
 	ctrl := gomock.NewController(t)
 	bot := &spyBot{}
@@ -40,6 +41,7 @@ func TestHandleNoteStart(t *testing.T) {
 	assert.Equal(t, "note:type:free", *allButtons[3].CallbackData)
 }
 
+// spec: NOTE-002
 func TestHandleNoteCallback_TypeWellbeing(t *testing.T) {
 	ctrl := gomock.NewController(t)
 	bot := &spyBot{}
@@ -182,6 +184,7 @@ func TestHandleNoteText_WithText(t *testing.T) {
 	assert.Contains(t, msg.Text, "Заметка сохранена")
 }
 
+// spec: NOTE-004
 func TestHandleNoteText_WellbeingWithText(t *testing.T) {
 	ctrl := gomock.NewController(t)
 	bot := &spyBot{}

@@ -15,6 +15,7 @@ import (
 	"github.com/gmtantsevov/shuggabuddy/internal/domain"
 )
 
+// spec: ADV-001
 func TestHandleAdvisorShow_Success(t *testing.T) {
 	ctrl := gomock.NewController(t)
 	bot := &spyBot{}
@@ -44,8 +45,10 @@ func TestHandleAdvisorShow_Success(t *testing.T) {
 	require.Len(t, bot.sent, 1)
 	msg := bot.sent[0].(tgbotapi.MessageConfig)
 	assert.Contains(t, msg.Text, "12.0")
+	assert.Contains(t, msg.Text, loc.T("advisor_disclaimer"))
 }
 
+// spec: ADV-008
 func TestHandleAdvisorShow_NoData(t *testing.T) {
 	ctrl := gomock.NewController(t)
 	bot := &spyBot{}
@@ -63,8 +66,10 @@ func TestHandleAdvisorShow_NoData(t *testing.T) {
 	h.HandleCallback(context.Background(), testCallback(111, 222, "menu:advisor"))
 
 	require.Len(t, bot.sent, 1)
+	assert.Contains(t, bot.lastMessage().Text, loc.T("advisor_both_no_data"))
 }
 
+// spec: ADV-009
 func TestHandleAdvisorShow_AnalysisError(t *testing.T) {
 	ctrl := gomock.NewController(t)
 	bot := &spyBot{}

@@ -16,6 +16,7 @@ import (
 
 // --- Test 1: handleProfileCb shows target range ---
 
+// spec: PROF-001
 func TestHandleProfileCb_ShowsTargetRange(t *testing.T) {
 	ctrl := gomock.NewController(t)
 	bot := &spyBot{}
@@ -44,6 +45,7 @@ func TestHandleProfileCb_ShowsTargetRange(t *testing.T) {
 
 // --- Test 2: target range valid flow ---
 
+// spec: PROF-008
 func TestHandleProfileTargetRange_ValidFlow(t *testing.T) {
 	ctrl := gomock.NewController(t)
 	bot := &spyBot{}
@@ -80,6 +82,7 @@ func TestHandleProfileTargetRange_ValidFlow(t *testing.T) {
 
 // --- Test 3: invalid min value ---
 
+// spec: PROF-009
 func TestHandleProfileTargetRange_InvalidMin(t *testing.T) {
 	ctrl := gomock.NewController(t)
 	bot := &spyBot{}
@@ -101,6 +104,7 @@ func TestHandleProfileTargetRange_InvalidMin(t *testing.T) {
 
 // --- Test 4: max less than min ---
 
+// spec: PROF-010
 func TestHandleProfileTargetRange_MaxLessThanMin(t *testing.T) {
 	ctrl := gomock.NewController(t)
 	bot := &spyBot{}
@@ -122,6 +126,7 @@ func TestHandleProfileTargetRange_MaxLessThanMin(t *testing.T) {
 
 // --- Test 5: basal valid flow ---
 
+// spec: PROF-011
 func TestHandleProfileBasal_ValidFlow(t *testing.T) {
 	ctrl := gomock.NewController(t)
 	bot := &spyBot{}
@@ -158,6 +163,7 @@ func TestHandleProfileBasal_ValidFlow(t *testing.T) {
 
 // --- Test 6: basal skip drug + skip time ---
 
+// spec: PROF-012
 func TestHandleProfileBasal_SkipDrug_SkipTime(t *testing.T) {
 	ctrl := gomock.NewController(t)
 	bot := &spyBot{}
@@ -191,6 +197,7 @@ func TestHandleProfileBasal_SkipDrug_SkipTime(t *testing.T) {
 
 // --- Test 7: invalid time re-prompts ---
 
+// spec: PROF-013
 func TestHandleProfileBasal_InvalidTime(t *testing.T) {
 	ctrl := gomock.NewController(t)
 	bot := &spyBot{}
@@ -214,6 +221,7 @@ func TestHandleProfileBasal_InvalidTime(t *testing.T) {
 
 // --- Test: profile keyboard has target_range and basal buttons ---
 
+// spec: PROF-001
 func TestHandleProfileCb_KeyboardHasNewButtons(t *testing.T) {
 	ctrl := gomock.NewController(t)
 	bot := &spyBot{}

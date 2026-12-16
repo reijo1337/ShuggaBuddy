@@ -1,0 +1,33 @@
+prefix: CGM
+owns:
+  - internal/delivery/telegram/cgm.go
+  - internal/usecase/cgm
+  - internal/domain/cgm.go
+  - internal/repository/postgres/cgm_connection_repo.go
+  - internal/scheduler/cgm_sync.go
+  - pkg/nightscout
+  - pkg/librelinkup
+  - pkg/crypto
+  - migrations/015_cgm_integration.sql
+  - migrations/016_librelinkup.sql
+scenarios:
+  CGM-001: covered
+  CGM-002: covered
+  CGM-003: covered
+  CGM-004: covered
+  CGM-005: covered
+  CGM-006: covered
+  CGM-007: covered
+  CGM-008: covered
+  CGM-009: covered
+  CGM-010: covered
+  CGM-011: covered
+  CGM-012: covered
+  CGM-013: covered
+  CGM-014: covered
+  CGM-015: covered
+  CGM-016: covered
+  CGM-017: covered
+  CGM-018: covered
+  CGM-019: covered
+  CGM-020: covered

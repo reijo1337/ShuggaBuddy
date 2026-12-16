@@ -1,0 +1,22 @@
+prefix: ADV
+owns:
+  - internal/delivery/telegram/advisor.go
+  - internal/usecase/doseadvisor
+  - internal/domain/dose_advisor.go
+  - internal/scheduler/advisor.go
+  - migrations/014_dose_advisor.sql
+scenarios:
+  ADV-001: covered
+  ADV-002: covered
+  ADV-003: covered
+  ADV-004: covered
+  ADV-005: covered
+  ADV-006: covered
+  ADV-007: covered
+  ADV-008: covered
+  ADV-009: covered
+  ADV-010: covered
+  ADV-011: covered
+  ADV-012: covered
+  ADV-013: covered
+  ADV-014: covered

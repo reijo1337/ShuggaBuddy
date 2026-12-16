@@ -105,6 +105,7 @@ var testAcc = &domain.ExternalAccount{
 
 // --- /start ---
 
+// spec: START-001
 func TestHandleStart_NewUser(t *testing.T) {
 	ctrl := gomock.NewController(t)
 	bot := &spyBot{}
@@ -132,6 +133,7 @@ func TestHandleStart_NewUser(t *testing.T) {
 	assert.NotNil(t, sent.ReplyMarkup)
 }
 
+// spec: START-002
 func TestHandleStart_ExistingUser(t *testing.T) {
 	ctrl := gomock.NewController(t)
 	bot := &spyBot{}
@@ -157,6 +159,7 @@ func TestHandleStart_ExistingUser(t *testing.T) {
 	assert.Contains(t, sent.Text, "Выбери действие:")
 }
 
+// spec: START-003
 func TestHandleStart_Error(t *testing.T) {
 	ctrl := gomock.NewController(t)
 	bot := &spyBot{}
@@ -182,6 +185,7 @@ func TestHandleStart_Error(t *testing.T) {
 
 // --- Callback: menu:profile ---
 
+// spec: PROF-001
 func TestHandleCallback_Profile(t *testing.T) {
 	ctrl := gomock.NewController(t)
 	bot := &spyBot{}
@@ -251,6 +255,7 @@ func TestHandleCallback_SetUnits(t *testing.T) {
 
 // --- Callback: units:mmol / units:mgdl ---
 
+// spec: PROF-003
 func TestHandleCallback_SetUnitsMmol(t *testing.T) {
 	ctrl := gomock.NewController(t)
 	bot := &spyBot{}
@@ -276,6 +281,7 @@ func TestHandleCallback_SetUnitsMmol(t *testing.T) {
 	assert.Contains(t, sent.Text, "Test")
 }
 
+// spec: PROF-002
 func TestHandleCallback_SetUnitsMgdl(t *testing.T) {
 	ctrl := gomock.NewController(t)
 	bot := &spyBot{}
@@ -301,6 +307,7 @@ func TestHandleCallback_SetUnitsMgdl(t *testing.T) {
 	assert.Contains(t, sent.Text, "Test")
 }
 
+// spec: PROF-004
 func TestHandleCallback_SetUnits_UpdateError(t *testing.T) {
 	ctrl := gomock.NewController(t)
 	bot := &spyBot{}
@@ -374,6 +381,7 @@ func TestHandleGlucoseInput_Valid(t *testing.T) {
 	assert.Contains(t, sent.Text, "ммоль/л")
 }
 
+// spec: GLU-004
 func TestHandleGlucoseInput_InvalidText(t *testing.T) {
 	bot := &spyBot{}
 	ctrl := gomock.NewController(t)
@@ -391,6 +399,7 @@ func TestHandleGlucoseInput_InvalidText(t *testing.T) {
 	assert.Contains(t, bot.lastMessage().Text, "Некорректное значение")
 }
 
+// spec: GLU-003
 func TestHandleGlucoseInput_OutOfRange(t *testing.T) {
 	ctrl := gomock.NewController(t)
 	bot := &spyBot{}
@@ -415,6 +424,7 @@ func TestHandleGlucoseInput_OutOfRange(t *testing.T) {
 	assert.Contains(t, bot.lastMessage().Text, "вне допустимого диапазона")
 }
 
+// spec: GLU-003
 func TestHandleGlucoseInput_OutOfRange_Mgdl(t *testing.T) {
 	ctrl := gomock.NewController(t)
 	bot := &spyBot{}
@@ -443,6 +453,7 @@ func TestHandleGlucoseInput_OutOfRange_Mgdl(t *testing.T) {
 
 // --- Callback: menu:back ---
 
+// spec: START-005
 func TestHandleCallback_Back(t *testing.T) {
 	bot := &spyBot{}
 	ctrl := gomock.NewController(t)
@@ -464,6 +475,7 @@ func TestHandleCallback_Back(t *testing.T) {
 
 // --- Waiting glucose state ---
 
+// spec: START-005
 func TestHandleCallback_Back_ClearsSession(t *testing.T) {
 	ctrl := gomock.NewController(t)
 	bot := &spyBot{}
@@ -487,6 +499,7 @@ func TestHandleCallback_Back_ClearsSession(t *testing.T) {
 
 // --- Callback: menu:new_entry ---
 
+// spec: START-004
 func TestHandleCallback_NewEntry(t *testing.T) {
 	bot := &spyBot{}
 	ctrl := gomock.NewController(t)
@@ -518,6 +531,7 @@ func TestHandleCallback_NewEntry(t *testing.T) {
 
 // --- Food flow ---
 
+// spec: FOOD-001
 func TestHandleCallback_FoodStart(t *testing.T) {
 	ctrl := gomock.NewController(t)
 	bot := &spyBot{}
@@ -586,6 +600,7 @@ func TestHandleFoodCarbsInput_Valid_XE(t *testing.T) {
 	assert.Contains(t, bot.lastMessage().Text, "заметку")
 }
 
+// spec: FOOD-003
 func TestHandleFoodCarbsInput_InvalidText(t *testing.T) {
 	ctrl := gomock.NewController(t)
 	bot := &spyBot{}
@@ -605,6 +620,7 @@ func TestHandleFoodCarbsInput_InvalidText(t *testing.T) {
 	assert.Contains(t, bot.lastMessage().Text, "Некорректное значение")
 }
 
+// spec: FOOD-008
 func TestHandleFoodTimeInput_ValidFormats(t *testing.T) {
 	tests := []struct {
 		name  string
@@ -645,6 +661,7 @@ func TestHandleFoodTimeInput_ValidFormats(t *testing.T) {
 	}
 }
 
+// spec: FOOD-009
 func TestHandleFoodTimeInput_InvalidFormat(t *testing.T) {
 	ctrl := gomock.NewController(t)
 	bot := &spyBot{}
@@ -665,6 +682,7 @@ func TestHandleFoodTimeInput_InvalidFormat(t *testing.T) {
 	assert.Contains(t, bot.lastMessage().Text, "Не удалось распознать")
 }
 
+// spec: PROF-006
 func TestHandleCallback_CarbsUnit_SetPreset(t *testing.T) {
 	ctrl := gomock.NewController(t)
 	bot := &spyBot{}
@@ -692,6 +710,7 @@ func TestHandleCallback_CarbsUnit_SetPreset(t *testing.T) {
 
 // --- Analytics ---
 
+// spec: ACT-009
 func TestHandleCallback_Analytics(t *testing.T) {
 	ctrl := gomock.NewController(t)
 	bot := &spyBot{}
@@ -738,6 +757,7 @@ func TestHandleCallback_Analytics(t *testing.T) {
 	assert.Contains(t, text, "-1.5")
 }
 
+// spec: ACT-011
 func TestHandleCallback_Analytics_Empty(t *testing.T) {
 	ctrl := gomock.NewController(t)
 	bot := &spyBot{}

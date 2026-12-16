@@ -1,0 +1,14 @@
+prefix: NOTE
+owns:
+  - internal/delivery/telegram/note.go
+  - internal/usecase/note
+  - internal/domain/note.go
+  - internal/repository/postgres/note_repo.go
+  - migrations/010_notes.sql
+scenarios:
+  NOTE-001: covered
+  NOTE-002: covered
+  NOTE-003: covered
+  NOTE-004: covered
+  NOTE-005: covered
+  NOTE-006: covered

@@ -9,6 +9,7 @@ import (
 	"github.com/stretchr/testify/require"
 )
 
+// spec: DIARY-001
 func TestDiaryFlow_WithEntries(t *testing.T) {
 	env := newTestEnv(t, true)
 

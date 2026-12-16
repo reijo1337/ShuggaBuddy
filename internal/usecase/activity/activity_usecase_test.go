@@ -15,6 +15,7 @@ import (
 	"github.com/gmtantsevov/shuggabuddy/internal/usecase/activity"
 )
 
+// spec: ACT-001
 func TestSaveEntry_Valid(t *testing.T) {
 	ctrl := gomock.NewController(t)
 	repo := mocks.NewMockActivityRepository(ctrl)
@@ -45,6 +46,7 @@ func TestSaveEntry_Valid(t *testing.T) {
 	require.NoError(t, err)
 }
 
+// spec: ACT-002
 func TestSaveEntry_Other_WithCustomType(t *testing.T) {
 	ctrl := gomock.NewController(t)
 	repo := mocks.NewMockActivityRepository(ctrl)
@@ -58,6 +60,7 @@ func TestSaveEntry_Other_WithCustomType(t *testing.T) {
 	require.NoError(t, err)
 }
 
+// spec: ACT-005
 func TestSaveEntry_DurationZero_Error(t *testing.T) {
 	ctrl := gomock.NewController(t)
 	repo := mocks.NewMockActivityRepository(ctrl)
@@ -68,6 +71,7 @@ func TestSaveEntry_DurationZero_Error(t *testing.T) {
 	assert.Contains(t, err.Error(), "out of range")
 }
 
+// spec: ACT-004
 func TestSaveEntry_DurationOne_OK(t *testing.T) {
 	ctrl := gomock.NewController(t)
 	repo := mocks.NewMockActivityRepository(ctrl)
@@ -80,6 +84,7 @@ func TestSaveEntry_DurationOne_OK(t *testing.T) {
 	require.NoError(t, err)
 }
 
+// spec: ACT-004
 func TestSaveEntry_Duration600_OK(t *testing.T) {
 	ctrl := gomock.NewController(t)
 	repo := mocks.NewMockActivityRepository(ctrl)
@@ -92,6 +97,7 @@ func TestSaveEntry_Duration600_OK(t *testing.T) {
 	require.NoError(t, err)
 }
 
+// spec: ACT-005
 func TestSaveEntry_Duration601_Error(t *testing.T) {
 	ctrl := gomock.NewController(t)
 	repo := mocks.NewMockActivityRepository(ctrl)
@@ -138,6 +144,7 @@ func TestSaveEntry_AllValidTypes(t *testing.T) {
 	}
 }
 
+// spec: ACT-003
 func TestSaveEntry_Other_EmptyCustom_Error(t *testing.T) {
 	ctrl := gomock.NewController(t)
 	repo := mocks.NewMockActivityRepository(ctrl)
@@ -148,6 +155,7 @@ func TestSaveEntry_Other_EmptyCustom_Error(t *testing.T) {
 	assert.Contains(t, err.Error(), "custom type required")
 }
 
+// spec: ACT-003
 func TestSaveEntry_Other_TooLongCustom_Error(t *testing.T) {
 	ctrl := gomock.NewController(t)
 	repo := mocks.NewMockActivityRepository(ctrl)
@@ -181,6 +189,7 @@ func TestSaveEntry_NilReminderRepo_OK(t *testing.T) {
 	require.NoError(t, err)
 }
 
+// spec: ACT-006
 func TestSaveEntry_InvalidIntensity_DefaultsMedium(t *testing.T) {
 	ctrl := gomock.NewController(t)
 	repo := mocks.NewMockActivityRepository(ctrl)
@@ -224,6 +233,7 @@ func TestGetLastEntries_RepoError(t *testing.T) {
 	assert.Error(t, err)
 }
 
+// spec: ACT-007
 func TestEvaluateImpact(t *testing.T) {
 	tests := []struct {
 		name     string
@@ -288,6 +298,7 @@ func TestEvaluateImpact(t *testing.T) {
 	}
 }
 
+// spec: ACT-007
 func TestEvaluateImpact_WithIntensity(t *testing.T) {
 	tests := []struct {
 		name      string
@@ -315,6 +326,7 @@ func TestEvaluateImpact_WithIntensity(t *testing.T) {
 	}
 }
 
+// spec: ACT-009
 func TestAnalyzeLastActivities(t *testing.T) {
 	ctrl := gomock.NewController(t)
 	repo := mocks.NewMockActivityRepository(ctrl)
@@ -360,6 +372,7 @@ func TestAnalyzeLastActivities(t *testing.T) {
 	assert.InDelta(t, -1.5, *a.Delta, 0.01)
 }
 
+// spec: ACT-010
 func TestAnalyzeLastActivities_NoGlucose(t *testing.T) {
 	ctrl := gomock.NewController(t)
 	repo := mocks.NewMockActivityRepository(ctrl)

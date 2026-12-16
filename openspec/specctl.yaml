@@ -1,0 +1,10 @@
+# Точка входа, инфраструктура, тесты, моки и сам инструмент не задают поведение бота.
+allowed_orphans: &support
+  - tools
+  - tests/e2e
+  - cmd/bot
+  - pkg/config
+  - pkg/logger
+  - internal/domain/mocks
+  - internal/delivery/telegram/mocks
+skip_drift: *support

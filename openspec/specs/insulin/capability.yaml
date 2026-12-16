@@ -1,0 +1,18 @@
+prefix: INS
+owns:
+  - internal/delivery/telegram/insulin.go
+  - internal/usecase/insulin
+  - internal/domain/insulin.go
+  - internal/repository/postgres/insulin_repo.go
+  - migrations/006_create_insulin_doses.sql
+scenarios:
+  INS-001: covered
+  INS-002: covered
+  INS-003: covered
+  INS-004: covered
+  INS-005: covered
+  INS-006: covered
+  INS-007: covered
+  INS-008: covered
+  INS-009: covered
+  INS-010: covered

@@ -9,6 +9,7 @@ import (
 	"github.com/stretchr/testify/require"
 )
 
+// spec: PROF-002
 func TestProfileFlow_SetUnits(t *testing.T) {
 	env := newTestEnv(t, true)
 
@@ -24,6 +25,7 @@ func TestProfileFlow_SetUnits(t *testing.T) {
 	assert.Equal(t, "mgdl", units)
 }
 
+// spec: PROF-008
 func TestProfileFlow_TargetRange(t *testing.T) {
 	env := newTestEnv(t, true)
 
@@ -41,6 +43,7 @@ func TestProfileFlow_TargetRange(t *testing.T) {
 	assert.InDelta(t, 8.0, maxVal, 0.01)
 }
 
+// spec: PROF-011
 func TestProfileFlow_BasalSettings(t *testing.T) {
 	env := newTestEnv(t, true)
 
@@ -58,6 +61,7 @@ func TestProfileFlow_BasalSettings(t *testing.T) {
 	assert.Equal(t, "22:00", basalTime)
 }
 
+// spec: PROF-014
 func TestProfileFlow_BasalDose(t *testing.T) {
 	env := newTestEnv(t, true)
 
@@ -69,4 +73,16 @@ func TestProfileFlow_BasalDose(t *testing.T) {
 		env.userID,
 	)
 	assert.InDelta(t, 14.0, dose, 0.01)
+}
+
+// spec: PROF-005
+func TestProfileFlow_Timezone(t *testing.T) {
+	env := newTestEnv(t, true)
+	env.sendCallback("profile:timezone")
+	env.sendCallback("profile:timezone:set:Asia/Omsk")
+
+	var zone string
+	err := env.pool.QueryRow(env.ctx, "SELECT timezone FROM users WHERE id = $1", env.userID).Scan(&zone)
+	require.NoError(t, err)
+	assert.Equal(t, "Asia/Omsk", zone)
 }

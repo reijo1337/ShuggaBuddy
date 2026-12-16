@@ -1,0 +1,16 @@
+prefix: START
+owns:
+  - internal/delivery/telegram/user.go
+  - internal/delivery/telegram/session.go
+  - internal/delivery/telegram/handler.go
+  - internal/delivery/telegram/deps.go
+  - internal/repository/postgres/external_account_repo.go
+  - internal/i18n
+  - locales
+  - migrations/003_decouple_users_from_telegram.sql
+scenarios:
+  START-001: covered
+  START-002: covered
+  START-003: covered
+  START-004: covered
+  START-005: covered

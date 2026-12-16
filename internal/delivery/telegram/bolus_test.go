@@ -18,6 +18,7 @@ import (
 
 // TestBolusStart_NoDrugSet verifies that when the user has no bolus drug configured,
 // the handler returns an error message prompting to configure it.
+// spec: BOL-001
 func TestBolusStart_NoDrugSet(t *testing.T) {
 	ctrl := gomock.NewController(t)
 	bot := &spyBot{}
@@ -52,6 +53,7 @@ func TestBolusStart_NoDrugSet(t *testing.T) {
 
 // TestBolusStart_FreshGlucose verifies that when a fresh glucose reading exists (within 30 min),
 // the handler shows the glucose value and confirmation buttons.
+// spec: BOL-002
 func TestBolusStart_FreshGlucose(t *testing.T) {
 	ctrl := gomock.NewController(t)
 	bot := &spyBot{}
@@ -103,6 +105,7 @@ func TestBolusStart_FreshGlucose(t *testing.T) {
 
 // TestBolusStart_NoFreshGlucose verifies that when no fresh glucose reading exists,
 // the handler prompts for manual glucose entry.
+// spec: BOL-003
 func TestBolusStart_NoFreshGlucose(t *testing.T) {
 	ctrl := gomock.NewController(t)
 	bot := &spyBot{}
@@ -133,6 +136,7 @@ func TestBolusStart_NoFreshGlucose(t *testing.T) {
 
 // TestBolusCalculation_InsufficientData verifies that when bolusUC.Calculate returns an error,
 // the handler shows the "insufficient data" message.
+// spec: BOL-004
 func TestBolusCalculation_InsufficientData(t *testing.T) {
 	ctrl := gomock.NewController(t)
 	bot := &spyBot{}
@@ -162,6 +166,7 @@ func TestBolusCalculation_InsufficientData(t *testing.T) {
 
 // TestBolusSave_Success verifies that when a recommendation is stored in the session,
 // the save callback stores the dose and confirms to the user.
+// spec: BOL-010
 func TestBolusSave_Success(t *testing.T) {
 	ctrl := gomock.NewController(t)
 	bot := &spyBot{}
@@ -203,6 +208,7 @@ func TestBolusSave_Success(t *testing.T) {
 
 // TestBolusDetails_ShowsBreakdown verifies that the bolus:details callback
 // returns a detailed breakdown of the recommendation.
+// spec: BOL-009
 func TestBolusDetails_ShowsBreakdown(t *testing.T) {
 	bot := &spyBot{}
 	loc := newTestLocalizer(t)
@@ -234,6 +240,7 @@ func TestBolusDetails_ShowsBreakdown(t *testing.T) {
 
 // TestBolusCancel_ClearsSessionAndShowsMenu verifies that the bolus:cancel callback
 // clears the session and returns the user to the main menu.
+// spec: BOL-011
 func TestBolusCancel_ClearsSessionAndShowsMenu(t *testing.T) {
 	bot := &spyBot{}
 	loc := newTestLocalizer(t)

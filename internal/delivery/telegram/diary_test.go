@@ -30,6 +30,7 @@ func testCallbackWithMessageID(userID, chatID int64, messageID int, data string)
 
 // TestHandleDiaryShow_Empty verifies that when there are no entries for today,
 // the message contains the "diary_empty" text.
+// spec: DIARY-002
 func TestHandleDiaryShow_Empty(t *testing.T) {
 	ctrl := gomock.NewController(t)
 	bot := &spyBot{}
@@ -86,6 +87,7 @@ func TestHandleDiaryShow_WithEntries(t *testing.T) {
 
 // TestHandleDiaryCallback_NavPrev verifies that navigation to previous day calls GetDayEntries
 // with the correct date.
+// spec: DIARY-004
 func TestHandleDiaryCallback_NavPrev(t *testing.T) {
 	ctrl := gomock.NewController(t)
 	bot := &spyBot{}
@@ -115,6 +117,7 @@ func TestHandleDiaryCallback_NavPrev(t *testing.T) {
 
 // TestHandleDiaryCallback_DatePrompt verifies that diary:date callback sets the session
 // to sessionDiary/stepDiaryDate.
+// spec: DIARY-005
 func TestHandleDiaryCallback_DatePrompt(t *testing.T) {
 	bot := &spyBot{}
 	loc := newTestLocalizer(t)
@@ -133,6 +136,7 @@ func TestHandleDiaryCallback_DatePrompt(t *testing.T) {
 
 // TestHandleDiaryText_ValidDate verifies that a valid date input triggers GetDayEntries
 // for the correct date.
+// spec: DIARY-005
 func TestHandleDiaryText_ValidDate(t *testing.T) {
 	ctrl := gomock.NewController(t)
 	bot := &spyBot{}
@@ -161,6 +165,7 @@ func TestHandleDiaryText_ValidDate(t *testing.T) {
 }
 
 // TestHandleDiaryText_InvalidDate verifies that an invalid date input sends diary_date_invalid.
+// spec: DIARY-006
 func TestHandleDiaryText_InvalidDate(t *testing.T) {
 	bot := &spyBot{}
 	loc := newTestLocalizer(t)
